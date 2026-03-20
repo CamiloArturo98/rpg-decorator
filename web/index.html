@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚔️ RPG Decorator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #e0e0f0;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: #c084fc;
+      margin-bottom: 0.3rem;
+      letter-spacing: 2px;
+    }
+
+    .subtitle { color: #7c7ca0; margin-bottom: 2rem; font-size: 0.9rem; }
+
+    .panel {
+      background: #161628;
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel h2 { color: #f59e0b; margin-bottom: 1rem; font-size: 1.1rem; }
+
+    label { display: block; font-size: 0.85rem; color: #9999bb; margin-bottom: 0.3rem; }
+
+    input[type="text"], select {
+      width: 100%;
+      background: #0d0d1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #e0e0f0;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    button:hover { filter: brightness(1.2); }
+
+    .btn-build   { background: #7c3aed; color: white; margin-bottom: 0.8rem; }
+    .btn-combat  { background: #dc2626; color: white; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+    background: #0d0d1a;
+    border-radius: 8px;
+    padding: 0.7rem;
+    text-align: center;
+    border: 1px solid #2a2a4a;
+    }
+
+    .stat-box .val { font-size: 1.8rem; font-weight: 700; color: #c084fc; }
+    .stat-box .lbl { font-size: 0.7rem; color: #7c7ca0; margin-top: 2px; }
+
+    .desc-box {
+    background: #0d0d1a;
+    border-radius: 6px;
+    padding: 0.8rem;
+    font-size: 0.78rem;
+    color: #a0a0c0;
+    line-height: 1.6;
+    word-break: break-word;
+    }
+
+    /* Combat log */
+    .log-box {
+    background: #0d0d1a;
+    border-radius: 6px;
+    padding: 1rem;
+    font-size: 0.82rem;
+    color: #b0b0d0;
+    line-height: 1.8;
+    max-height: 300px;
+    overflow-y: auto;
+    }
+
+    .log-box .winner { color: #fbbf24; font-weight: 700; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <h1>⚔️ RPG Decorator</h1>
+  <p class="subtitle">Patrón Decorator — Sistema de Combate</p>
+
+  <!-- Construcción del héroe -->
+  <div class="panel">
+    <h2>🧙 Armar Héroe</h2>
+
+    <label>Nombre del Héroe</label>
+    <input type="text" id="heroName" value="Arthas" />
+
+    <div class="grid-2">
+      <div>
+        <label>Armadura</label>
+        <select id="armor">
+          <option value="none">— Sin armadura —</option>
+          <option value="leather">Cuero (DEF +8)</option>
+          <option value="iron">Hierro (DEF +20, SPD -3)</option>
+        </select>
+      </div>
+      <div>
+        <label>Arma</label>
+        <select id="weapon">
+          <option value="none">— Sin arma —</option>
+          <option value="sword">Espada (ATK +15)</option>
+          <option value="bow">Arco (ATK +10, SPD +4)</option>
+        </select>
+      </div>
+      <div>
+        <label>Poder</label>
+        <select id="power">
+          <option value="none">— Sin poder —</option>
+          <option value="fireball">Bola de Fuego (ATK +25)</option>
+          <option value="shield">Escudo Mágico (DEF +18, HP +30)</option>
+        </select>
+      </div>
+      <div>
+        <label>Buff</label>
+        <select id="buff">
+          <option value="none">— Sin buff —</option>
+          <option value="strength">Fuerza (ATK x1.5)</option>
+          <option value="speed">Velocidad (SPD x2)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-build" onclick="buildHero()">⚒️ Construir Héroe</button>
+    <button class="btn-combat" onclick="startCombat()">⚔️ Simular Combate vs Dragón Oscuro</button>
+  </div>
+
+  <!-- Stats del héroe -->
+  <div class="panel hidden" id="statsPanel">
+    <h2>📊 Stats del Héroe</h2>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val" id="sAtk">0</div><div class="lbl">ATK</div></div>
+      <div class="stat-box"><div class="val" id="sDef">0</div><div class="lbl">DEF</div></div>
+      <div class="stat-box"><div class="val" id="sSpd">0</div><div class="lbl">SPD</div></div>
+      <div class="stat-box"><div class="val" id="sHp">0</div><div class="lbl">HP</div></div>
+    </div>
+    <div class="desc-box" id="sDesc"></div>
+  </div>
+
+  <!-- Log de combate -->
+  <div class="panel hidden" id="combatPanel">
+    <h2>🔥 Log de Combate</h2>
+    <div class="log-box" id="combatLog"></div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:8080';
+
+    function getParams() {
+      const name   = encodeURIComponent(document.getElementById('heroName').value || 'Héroe');
+      const armor  = document.getElementById('armor').value;
+      const weapon = document.getElementById('weapon').value;
+      const power  = document.getElementById('power').value;
+      const buff   = document.getElementById('buff').value;
+      return `name=${name}&armor=${armor}&weapon=${weapon}&power=${power}&buff=${buff}`;
+    }
+
+    async function buildHero() {
+      const res  = await fetch(`${API}/api/hero?${getParams()}`);
+      const hero = await res.json();
+      showStats(hero);
+    }
+
+    async function startCombat() {
+      const res    = await fetch(`${API}/api/combat?${getParams()}`);
+      const data   = await res.json();
+      showStats(data.hero);
+      showCombatLog(data.log);
+    }
+
+    function showStats(h) {
+      document.getElementById('sAtk').textContent  = h.attack;
+      document.getElementById('sDef').textContent  = h.defense;
+      document.getElementById('sSpd').textContent  = h.speed;
+      document.getElementById('sHp').textContent   = h.health;
+      document.getElementById('sDesc').textContent = h.description;
+      document.getElementById('statsPanel').classList.remove('hidden');
+    }
+
+    function showCombatLog(log) {
+      const box = document.getElementById('combatLog');
+      box.innerHTML = log.map(line => {
+        const cls = line.includes('GANA') || line.includes('EMPATE') ? 'winner' : '';
+        return `<div class="${cls}">${line}</div>`;
+      }).join('');
+      document.getElementById('combatPanel').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>

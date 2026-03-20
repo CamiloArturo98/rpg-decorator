@@ -1,0 +1,15 @@
+com\rpg\hero\HeroHandler.class
+com\rpg\decorator\buff\SpeedBuff.class
+com\rpg\combat\CombatSimulator.class
+com\rpg\decorator\weapon\Bow.class
+com\rpg\hero\GameServer.class
+com\rpg\decorator\power\ShieldSpell.class
+com\rpg\core\Hero.class
+com\rpg\Main.class
+com\rpg\decorator\armour\LeatherArmor.class
+com\rpg\decorator\buff\StrengthBuff.class
+com\rpg\core\BaseHero.class
+com\rpg\decorator\armour\IronArmor.class
+com\rpg\decorator\EquipmentDecorator.class
+com\rpg\decorator\power\Fireball.class
+com\rpg\decorator\weapon\Sword.class

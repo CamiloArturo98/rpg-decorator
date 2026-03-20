@@ -1,0 +1,15 @@
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\combat\CombatSimulator.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\core\BaseHero.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\core\Hero.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\armour\IronArmor.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\armour\LeatherArmor.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\buff\SpeedBuff.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\buff\StrengthBuff.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\EquipmentDecorator.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\power\Fireball.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\power\ShieldSpell.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\weapon\Bow.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\decorator\weapon\Sword.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\hero\GameServer.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\hero\HeroHandler.java
+C:\Users\Arthu\Documents\Universidad\Materias\Patrones-de-software\rpg-decorator\src\main\java\com\rpg\Main.java
